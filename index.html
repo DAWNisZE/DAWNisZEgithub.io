@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My name is Dawn Wu</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- 自定义Tailwind配置 - 高级简约配色 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cust: {
+                            primary: '#2D3748',    // 深灰蓝（主背景）
+                            secondary: '#4A5568',  // 中灰（卡片背景）
+                            accent: '#3182CE',     // 简约蓝（强调色）
+                            light: '#F7FAFC',      // 浅灰（文字主色）
+                            muted: '#A0AEC0',      // 淡灰（辅助文字）
+                            dark: '#1A202C',       // 极深灰（导航/页脚）
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'custom': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
+                        'custom-hover': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- 自定义样式 - 高级简约风 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .transition-custom {
+                transition: all 0.3s ease-in-out; /* 简化动画速度，更简约 */
+            }
+            .card-hover {
+                @apply hover:shadow-custom-hover hover:-translate-y-1 transition-custom; /* 弱化悬浮效果 */
+            }
+            .text-gradient-custom {
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                background-image: linear-gradient(90deg, #3182CE, #4299E1); /* 简约蓝渐变 */
+            }
+            .bg-gradient-custom {
+                background: linear-gradient(135deg, #2D3748, #4A5568); /* 简约灰蓝渐变 */
+            }
+            /* 呼吸动画 - 弱化效果，更简约 */
+            @keyframes breathe {
+                0%, 100% { opacity: 0.95; transform: scale(1); }
+                50% { opacity: 1; transform: scale(1.01); }
+            }
+            .breathe {
+                animation: breathe 4s ease-in-out infinite;
+            }
+            .breathe-delay-1 {
+                animation-delay: 0.5s;
+            }
+            .breathe-delay-2 {
+                animation-delay: 1s;
+            }
+            /* 待办事项完成动画 */
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(5px); } /* 弱化入场动画 */
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .todo-item {
+                animation: fadeIn 0.3s ease-out;
+            }
+            /* 分页按钮样式 - 简约版 */
+            .pagination-btn {
+                @apply px-4 py-2 rounded-lg bg-cust-secondary/80 border border-cust-muted/20 text-cust-light hover:bg-cust-accent/20 transition-custom;
+            }
+            .pagination-btn-active {
+                @apply bg-cust-accent/50 text-cust-light font-medium;
+            }
+            /* 链接状态指示器 - 简约版 */
+            .link-status {
+                @apply inline-block w-2 h-2 rounded-full ml-2;
+            }
+            .link-online {
+                @apply bg-emerald-500; /* 简约绿 */
+            }
+            .link-offline {
+                @apply bg-rose-500; /* 简约红 */
+            }
+        }
+    </style>
+</head>
+<!-- 移除背景图，改用纯色背景，简化整体布局 -->
+<body class="bg-cust-primary min-h-screen font-sans text-cust-light pt-20">
+    <!-- 导航栏 - 简约版：弱化模糊，更简洁 -->
+    <nav id="main-nav" class="bg-cust-dark/90 fixed w-full z-50 shadow-custom top-0 left-0">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-semibold text-gradient-custom breathe">Dawn Wu</h1>
+            <div class="space-x-6">
+                <a href="#home" class="hover:text-cust-accent transition-custom breathe-delay-1">Home</a>
+                <a href="#news" class="hover:text-cust-accent transition-custom breathe-delay-2">Tech News</a>
+                <a href="#todo" class="hover:text-cust-accent transition-custom breathe">To Do List</a>
+                <a href="#diary" class="hover:text-cust-accent transition-custom breathe-delay-1">Diary</a>
+                <a href="#games" class="hover:text-cust-accent transition-custom breathe-delay-2">Learn & Play</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页Hero区域 - 缩小尺寸，更紧凑 -->
+    <section id="home" class="h-80 flex items-center justify-center px-4">
+        <div class="container mx-auto text-center">
+            <h2 class="text-5xl md:text-6xl font-bold text-gradient-custom breathe leading-tight">
+                WELCOME<br>Dawn Wu World
+            </h2>
+        </div>
+    </section>
+
+    <!-- 新闻板块 - 减小上下内边距，更紧凑 -->
+    <section id="news" class="py-10 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-6 text-center text-gradient-custom breathe">Tech & Robotics News</h2>
+            
+            <!-- 加载状态提示 - 简约版 -->
+            <div id="news-loading" class="text-center py-8 breathe">
+                <i class="fa-solid fa-spinner fa-spin text-3xl text-cust-accent mb-4"></i>
+                <p class="text-cust-muted">Loading latest tech news and checking links...</p>
+            </div>
+            
+            <!-- 错误提示 - 简约版 -->
+            <div id="news-error" class="text-center py-8 hidden breathe">
+                <i class="fa-solid fa-exclamation-triangle text-3xl text-rose-500 mb-4"></i>
+                <p class="text-cust-muted">Failed to load news. Please try again later.</p>
+            </div>
+            
+            <!-- 新闻列表 - 简约版：调整间距，简化卡片 -->
+            <div id="news-list" class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden"></div>
+            
+            <!-- 分页控件 -->
+            <div id="news-pagination" class="max-w-6xl mx-auto mt-6 flex justify-center gap-2 hidden"></div>
+            
+            <!-- 链接状态提示 - 简约版 -->
+            <div class="max-w-6xl mx-auto mt-4 text-center text-sm text-cust-muted hidden" id="link-status-note">
+                <i class="fa-solid fa-circle-info mr-2"></i>
+                <span>Green dot = link accessible, Red dot = link may be unavailable</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 待办列表板块 - 减小上下内边距，更紧凑 -->
+    <section id="todo" class="py-10 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-6 text-center text-gradient-custom breathe">My To Do List</h2>
+            
+            <!-- 待办事项输入区域 - 简约版：弱化背景，简化圆角 -->
+            <div class="max-w-3xl mx-auto bg-cust-secondary/70 p-6 rounded-lg mb-6 shadow-custom">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-medium breathe-delay-1">Add New Task</h3>
+                    <span id="todo-date" class="text-cust-muted text-sm breathe"></span>
+                </div>
+                <div class="flex flex-col md:flex-row gap-4 mb-4">
+                    <input type="text" id="todo-task" placeholder="What do you need to do?" 
+                           class="flex-1 p-3 rounded-lg bg-cust-primary/80 border border-cust-muted/20 text-cust-light focus:outline-none focus:ring-2 focus:ring-cust-accent/40">
+                    <select id="todo-priority" 
+                            class="p-3 rounded-lg bg-cust-primary/80 border border-cust-muted/20 text-cust-light focus:outline-none focus:ring-2 focus:ring-cust-accent/40">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                </div>
+                <button id="add-todo" class="bg-cust-accent/90 text-cust-light px-5 py-2 rounded-lg hover:bg-cust-accent transition-custom breathe">
+                    <i class="fa-solid fa-plus mr-2"></i>Add Task
+                </button>
+            </div>
+            
+            <!-- 待办事项统计 - 简约版 -->
+            <div class="max-w-3xl mx-auto flex justify-between items-center mb-6 px-6">
+                <div class="breathe">
+                    <span class="text-cust-accent font-medium">Total Tasks:</span>
+                    <span id="total-tasks" class="ml-2">0</span>
+                </div>
+                <div class="breathe-delay-1">
+                    <span class="text-cust-accent font-medium">Completed:</span>
+                    <span id="completed-tasks" class="ml-2">0</span>
+                </div>
+                <div class="breathe-delay-2">
+                    <span class="text-cust-accent font-medium">Pending:</span>
+                    <span id="pending-tasks" class="ml-2">0</span>
+                </div>
+            </div>
+            
+            <!-- 待办事项列表 -->
+            <div id="todo-list" class="max-w-3xl mx-auto grid gap-4">
+                <!-- 空状态 - 简约版 -->
+                <div class="text-center text-cust-muted py-8 breathe" id="empty-todo">
+                    <i class="fa-solid fa-clipboard-list text-3xl mb-4 text-cust-accent"></i>
+                    <p>No tasks yet. Add your first to-do item!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 日记板块 - 减小上下内边距，更紧凑 -->
+    <section id="diary" class="py-10 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-6 text-center text-gradient-custom breathe">My Diary</h2>
+            
+            <!-- 日记输入区域 - 简约版 -->
+            <div class="max-w-3xl mx-auto bg-cust-secondary/70 p-6 rounded-lg mb-6 shadow-custom">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-medium breathe-delay-1">Add New Diary</h3>
+                    <span id="current-date" class="text-cust-muted text-sm breathe"></span>
+                </div>
+                <input type="text" id="diary-title" placeholder="Title for your diary..." 
+                       class="w-full p-3 mb-4 rounded-lg bg-cust-primary/80 border border-cust-muted/20 text-cust-light focus:outline-none focus:ring-2 focus:ring-cust-accent/40">
+                <textarea id="diary-content" rows="6" placeholder="Write your thoughts here..." 
+                          class="w-full p-3 mb-4 rounded-lg bg-cust-primary/80 border border-cust-muted/20 text-cust-light focus:outline-none focus:ring-2 focus:ring-cust-accent/40"></textarea>
+                <button id="save-diary" class="bg-cust-accent/90 text-cust-light px-5 py-2 rounded-lg hover:bg-cust-accent transition-custom breathe">
+                    <i class="fa-solid fa-save mr-2"></i>Save Diary
+                </button>
+            </div>
+            
+            <!-- 日记列表区域 -->
+            <div id="diary-list" class="max-w-3xl mx-auto grid gap-6">
+                <!-- 空状态 - 简约版 -->
+                <div class="text-center text-cust-muted py-8 breathe" id="empty-diary">
+                    <i class="fa-solid fa-book-open text-3xl mb-4 text-cust-accent"></i>
+                    <p>No diary entries yet. Write your first one!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学习板块 - 减小上下内边距，更紧凑 -->
+    <section id="games" class="py-10 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-6 text-center text-gradient-custom breathe">Learn & Play Coding</h2>
+            
+            <!-- 学习游戏卡片网格 - 简约版：调整间距，简化卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <!-- 卡片1 - Codedex -->
+                <div class="bg-cust-secondary/70 rounded-lg overflow-hidden shadow-custom card-hover h-full breathe">
+                    <div class="h-40 bg-cust-primary/80 flex items-center justify-center">
+                        <i class="fa-solid fa-gamepad text-5xl text-cust-accent"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 breathe-delay-1">Codedex Worlds</h3>
+                        <p class="text-cust-muted mb-4 breathe-delay-2">Learn coding while playing games</p>
+                        <a href="https://www.codedex.io/worlds" target="_blank" class="text-cust-accent hover:text-cust-accent/80 font-medium flex items-center breathe">
+                            Play Now <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 卡片2 - CodeCombat -->
+                <div class="bg-cust-secondary/70 rounded-lg overflow-hidden shadow-custom card-hover h-full breathe-delay-1">
+                    <div class="h-40 bg-cust-primary/80 flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved text-5xl text-cust-accent"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 breathe">CodeCombat</h3>
+                        <p class="text-cust-muted mb-4 breathe-delay-1">Game-based coding learning</p>
+                        <a href="https://codecombat.cn/play#" target="_blank" class="text-cust-accent hover:text-cust-accent/80 font-medium flex items-center breathe-delay-2">
+                            Play Now <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 卡片3 - W3C School -->
+                <div class="bg-cust-secondary/70 rounded-lg overflow-hidden shadow-custom card-hover h-full breathe-delay-2">
+                    <div class="h-40 bg-cust-primary/80 flex items-center justify-center">
+                        <i class="fa-solid fa-book-open-reader text-5xl text-cust-accent"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 breathe-delay-1">W3C School</h3>
+                        <p class="text-cust-muted mb-4 breathe">Programming learning resources</p>
+                        <a href="https://www.w3ccoo.com/#programmin" target="_blank" class="text-cust-accent hover:text-cust-accent/80 font-medium flex items-center breathe-delay-1">
+                            Learn Now <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 自定义学习链接添加区域 - 简约版 -->
+            <div class="max-w-3xl mx-auto mt-8 bg-cust-secondary/70 p-6 rounded-lg shadow-custom breathe">
+                <h3 class="text-xl font-medium mb-4 breathe-delay-1">Add Your Own Learning Link</h3>
+                <div class="flex flex-col md:flex-row gap-4">
+                    <input type="text" id="game-name" placeholder="Site Name" 
+                           class="flex-1 p-3 rounded-lg bg-cust-primary/80 border border-cust-muted/20 text-cust-light focus:outline-none focus:ring-2 focus:ring-cust-accent/40">
+                    <input type="url" id="game-url" placeholder="Site URL" 
+                           class="flex-1 p-3 rounded-lg bg-cust-primary/80 border border-cust-muted/20 text-cust-light focus:outline-none focus:ring-2 focus:ring-cust-accent/40">
+                    <button id="add-game" class="bg-cust-accent/90 text-cust-light px-5 py-3 rounded-lg hover:bg-cust-accent transition-custom whitespace-nowrap breathe-delay-2">
+                        <i class="fa-solid fa-plus mr-2"></i>Add Link
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 - 简约版 -->
+    <footer class="bg-gradient-custom py-6 px-4 mt-10">
+        <div class="container mx-auto text-center">
+            <p class="breathe">© 2026 Dawn Wu. All rights reserved.</p>
+            <p class="mt-2 text-cust-muted breathe-delay-1">A personal website for learning, fun and tech insights</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript功能实现（完全保留，仅样式修改） -->
+    <script>
+        // 全局分页变量
+        let currentPage = 1;
+        const itemsPerPage = 6; // 每页显示6条新闻
+        let roboticsNews = [];
+        let linkStatuses = {}; // 存储链接状态
+        
+        // 1. 设置当前日期
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置日记日期
+            const dateElement = document.getElementById('current-date');
+            // 设置待办日期
+            const todoDateElement = document.getElementById('todo-date');
+            const today = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const dateStr = today.toLocaleDateString('en-US', options);
+            
+            if (dateElement) dateElement.textContent = dateStr;
+            if (todoDateElement) todoDateElement.textContent = dateStr;
+            
+            // 加载保存的日记
+            loadDiaries();
+            // 加载自定义游戏/学习链接
+            loadCustomGames();
+            // 加载科技新闻
+            loadRoboticsNews();
+            // 加载待办事项
+            loadTodos();
+            // 更新待办事项统计
+            updateTodoStats();
+        });
+
+        // 2. 新增To Do List功能
+        // 添加待办事项
+        document.getElementById('add-todo').addEventListener('click', function() {
+            const taskText = document.getElementById('todo-task').value.trim();
+            const priority = document.getElementById('todo-priority').value;
+            
+            if (!taskText) {
+                alert('Please enter a task!');
+                return;
+            }
+            
+            // 创建待办对象
+            const todo = {
+                id: Date.now(),
+                task: taskText,
+                priority: priority,
+                completed: false,
+                date: new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', month: 'short', day: 'numeric' 
+                })
+            };
+            
+            // 从本地存储获取现有待办
+            let todos = JSON.parse(localStorage.getItem('dawnTodos')) || [];
+            todos.push(todo);
+            localStorage.setItem('dawnTodos', JSON.stringify(todos));
+            
+            // 重置输入框
+            document.getElementById('todo-task').value = '';
+            document.getElementById('todo-priority').value = 'medium';
+            
+            // 重新加载待办列表
+            loadTodos();
+            // 更新统计
+            updateTodoStats();
+        });
+
+        // 加载待办事项列表
+        function loadTodos() {
+            const todoList = document.getElementById('todo-list');
+            let todos = JSON.parse(localStorage.getItem('dawnTodos')) || [];
+            
+            // 清空列表
+            todoList.innerHTML = '';
+            
+            // 如果没有待办
+            if (todos.length === 0) {
+                todoList.innerHTML = `
+                    <div class="text-center text-cust-muted py-8 breathe" id="empty-todo">
+                        <i class="fa-solid fa-clipboard-list text-3xl mb-4 text-cust-accent"></i>
+                        <p>No tasks yet. Add your first to-do item!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // 生成待办卡片（简约版样式）
+            todos.forEach((todo, index) => {
+                const delayClass = index % 3 === 0 ? 'breathe' : index % 3 === 1 ? 'breathe-delay-1' : 'breathe-delay-2';
+                // 优先级样式（简约版）
+                let priorityClass = '';
+                let priorityText = '';
+                switch(todo.priority) {
+                    case 'high':
+                        priorityClass = 'bg-rose-500/20 text-rose-400';
+                        priorityText = 'High';
+                        break;
+                    case 'medium':
+                        priorityClass = 'bg-amber-500/20 text-amber-400';
+                        priorityText = 'Medium';
+                        break;
+                    case 'low':
+                        priorityClass = 'bg-cust-accent/20 text-cust-accent/80';
+                        priorityText = 'Low';
+                        break;
+                }
+                
+                const todoCard = document.createElement('div');
+                todoCard.className = `bg-cust-secondary/70 p-4 rounded-lg shadow-custom card-hover todo-item ${delayClass}`;
+                todoCard.innerHTML = `
+                    <div class="flex items-start gap-4">
+                        <div class="flex-shrink-0 mt-1">
+                            <input type="checkbox" id="todo-${todo.id}" class="todo-checkbox w-5 h-5 rounded border-cust-muted/30 text-cust-accent focus:ring-cust-accent/40" ${todo.completed ? 'checked' : ''}>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <p class="${todo.completed ? 'line-through text-cust-muted' : 'text-cust-light'}">${todo.task}</p>
+                                <span class="text-xs px-2 py-1 rounded ${priorityClass}">${priorityText}</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm text-cust-muted">
+                                <span>${todo.date}</span>
+                                <button class="text-rose-500 hover:text-rose-400 transition-custom delete-todo" data-id="${todo.id}">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                todoList.appendChild(todoCard);
+                
+                // 添加复选框事件
+                document.getElementById(`todo-${todo.id}`).addEventListener('change', function() {
+                    toggleTodoComplete(todo.id);
+                });
+                
+                // 添加删除事件
+                todoCard.querySelector('.delete-todo').addEventListener('click', function() {
+                    deleteTodo(todo.id);
+                });
+            });
+        }
+
+        // 切换待办完成状态
+        function toggleTodoComplete(id) {
+            let todos = JSON.parse(localStorage.getItem('dawnTodos')) || [];
+            todos = todos.map(todo => {
+                if (todo.id === id) {
+                    todo.completed = !todo.completed;
+                }
+                return todo;
+            });
+            localStorage.setItem('dawnTodos', JSON.stringify(todos));
+            loadTodos();
+            updateTodoStats();
+        }
+
+        // 删除待办事项
+        function deleteTodo(id) {
+            if (confirm('Are you sure you want to delete this task?')) {
+                let todos = JSON.parse(localStorage.getItem('dawnTodos')) || [];
+                todos = todos.filter(todo => todo.id !== id);
+                localStorage.setItem('dawnTodos', JSON.stringify(todos));
+                loadTodos();
+                updateTodoStats();
+            }
+        }
+
+        // 更新待办事项统计
+        function updateTodoStats() {
+            let todos = JSON.parse(localStorage.getItem('dawnTodos')) || [];
+            const total = todos.length;
+            const completed = todos.filter(todo => todo.completed).length;
+            const pending = total - completed;
+            
+            document.getElementById('total-tasks').textContent = total;
+            document.getElementById('completed-tasks').textContent = completed;
+            document.getElementById('pending-tasks').textContent = pending;
+        }
+
+        // 3. 日记功能
+        // 保存日记
+        document.getElementById('save-diary').addEventListener('click', function() {
+            const title = document.getElementById('diary-title').value.trim();
+            const content = document.getElementById('diary-content').value.trim();
+            
+            if (!title || !content) {
+                alert('Please fill in both title and content!');
+                return;
+            }
+            
+            // 创建日记对象
+            const diary = {
+                id: Date.now(),
+                title: title,
+                content: content,
+                date: new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', month: 'short', day: 'numeric' 
+                })
+            };
+            
+            // 从本地存储获取现有日记
+            let diaries = JSON.parse(localStorage.getItem('dawnDiaries')) || [];
+            diaries.unshift(diary); // 添加到开头
+            localStorage.setItem('dawnDiaries', JSON.stringify(diaries));
+            
+            // 重置输入框
+            document.getElementById('diary-title').value = '';
+            document.getElementById('diary-content').value = '';
+            
+            // 重新加载日记列表
+            loadDiaries();
+        });
+
+        // 加载日记列表（简约版样式）
+        function loadDiaries() {
+            const diaryList = document.getElementById('diary-list');
+            let diaries = JSON.parse(localStorage.getItem('dawnDiaries')) || [];
+            
+            // 清空列表
+            diaryList.innerHTML = '';
+            
+            // 如果没有日记
+            if (diaries.length === 0) {
+                diaryList.innerHTML = `
+                    <div class="text-center text-cust-muted py-8 breathe" id="empty-diary">
+                        <i class="fa-solid fa-book-open text-3xl mb-4 text-cust-accent"></i>
+                        <p>No diary entries yet. Write your first one!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // 生成日记卡片
+            diaries.forEach((diary, index) => {
+                const delayClass = index % 3 === 0 ? 'breathe' : index % 3 === 1 ? 'breathe-delay-1' : 'breathe-delay-2';
+                const diaryCard = document.createElement('div');
+                diaryCard.className = `bg-cust-secondary/70 p-6 rounded-lg shadow-custom card-hover ${delayClass}`;
+                diaryCard.innerHTML = `
+                    <div class="flex justify-between items-start mb-3">
+                        <h3 class="text-xl font-semibold">${diary.title}</h3>
+                        <span class="text-sm text-cust-muted">${diary.date}</span>
+                    </div>
+                    <p class="text-cust-light/90 whitespace-pre-line">${diary.content}</p>
+                    <button class="mt-4 text-rose-500 hover:text-rose-400 transition-custom delete-diary" 
+                            data-id="${diary.id}">
+                        <i class="fa-solid fa-trash mr-1"></i>Delete
+                    </button>
+                `;
+                diaryList.appendChild(diaryCard);
+            });
+            
+            // 添加删除事件监听
+            document.querySelectorAll('.delete-diary').forEach(button => {
+                button.addEventListener('click', function() {
+                    const diaryId = parseInt(this.getAttribute('data-id'));
+                    deleteDiary(diaryId);
+                });
+            });
+        }
+
+        // 删除日记
+        function deleteDiary(id) {
+            if (confirm('Are you sure you want to delete this diary entry?')) {
+                let diaries = JSON.parse(localStorage.getItem('dawnDiaries')) || [];
+                diaries = diaries.filter(diary => diary.id !== id);
+                localStorage.setItem('dawnDiaries', JSON.stringify(diaries));
+                loadDiaries();
+            }
+        }
+
+        // 4. 学习链接功能
+        // 添加自定义学习链接
+        document.getElementById('add-game').addEventListener('click', function() {
+            const gameName = document.getElementById('game-name').value.trim();
+            const gameUrl = document.getElementById('game-url').value.trim();
+            
+            if (!gameName || !gameUrl) {
+                alert('Please fill in both site name and URL!');
+                return;
+            }
+            
+            // 验证URL格式
+            try {
+                new URL(gameUrl);
+            } catch (e) {
+                alert('Please enter a valid URL (e.g., https://example.com)');
+                return;
+            }
+            
+            // 创建链接对象
+            const game = {
+                id: Date.now(),
+                name: gameName,
+                url: gameUrl
+            };
+            
+            // 从本地存储获取现有链接
+            let games = JSON.parse(localStorage.getItem('dawnGames')) || [];
+            games.push(game);
+            localStorage.setItem('dawnGames', JSON.stringify(games));
+            
+            // 重置输入框
+            document.getElementById('game-name').value = '';
+            document.getElementById('game-url').value = '';
+            
+            // 重新加载链接列表
+            loadCustomGames();
+        });
+
+        // 加载自定义学习链接（简约版样式）
+        function loadCustomGames() {
+            const gamesContainer = document.querySelector('#games .grid');
+            let customGames = JSON.parse(localStorage.getItem('dawnGames')) || [];
+            
+            // 先清除已有的自定义卡片
+            document.querySelectorAll('.custom-game-card').forEach(card => card.remove());
+            
+            // 添加自定义卡片
+            customGames.forEach((game, index) => {
+                const delayClass = index % 3 === 0 ? 'breathe' : index % 3 === 1 ? 'breathe-delay-1' : 'breathe-delay-2';
+                const gameCard = document.createElement('div');
+                gameCard.className = `bg-cust-secondary/70 rounded-lg overflow-hidden shadow-custom card-hover custom-game-card h-full ${delayClass}`;
+                gameCard.innerHTML = `
+                    <div class="h-40 bg-cust-primary/80 flex items-center justify-center">
+                        <i class="fa-solid fa-link text-5xl text-cust-accent"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">${game.name}</h3>
+                        <p class="text-cust-muted mb-4">Custom learning link</p>
+                        <div class="flex justify-between items-center">
+                            <a href="${game.url}" target="_blank" class="text-cust-accent hover:text-cust-accent/80 font-medium flex items-center">
+                                Visit Now <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </a>
+                            <button class="text-rose-500 hover:text-rose-400 transition-custom delete-game" 
+                                    data-id="${game.id}">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                gamesContainer.appendChild(gameCard);
+            });
+            
+            // 添加删除事件监听
+            document.querySelectorAll('.delete-game').forEach(button => {
+                button.addEventListener('click', function() {
+                    const gameId = parseInt(this.getAttribute('data-id'));
+                    deleteGame(gameId);
+                });
+            });
+        }
+
+        // 删除自定义学习链接
+        function deleteGame(id) {
+            if (confirm('Are you sure you want to delete this link?')) {
+                let games = JSON.parse(localStorage.getItem('dawnGames')) || [];
+                games = games.filter(game => game.id !== id);
+                localStorage.setItem('dawnGames', JSON.stringify(games));
+                loadCustomGames();
+            }
+        }
+
+        // 5. 科技新闻功能 - 保留你指定的10个新闻网址
+        async function loadRoboticsNews() {
+            const loadingEl = document.getElementById('news-loading');
+            const errorEl = document.getElementById('news-error');
+            const listEl = document.getElementById('news-list');
+            const paginationEl = document.getElementById('news-pagination');
+            const statusNoteEl = document.getElementById('link-status-note');
+            
+            try {
+                // 你的10个新闻网址（保留）
+                roboticsNews = [
+                    {
+                        title: "TechCrunch - Global Tech News",
+                        link: "https://techcrunch.com/",
+                        date: "Updated Daily"
+                    },
+                    {
+                        title: "IEEE Spectrum - Engineering & Tech",
+                        link: "https://spectrum.ieee.org/",
+                        date: "Updated Daily"
+                    },
+                    {
+                        title: "36氪 - Chinese Tech & Business",
+                        link: "https://36kr.com/",
+                        date: "每日更新"
+                    },
+                    {
+                        title: "雷峰网 - AI & Robotics",
+                        link: "https://www.leiphone.com/category/robot",
+                        date: "每日更新"
+                    },
+                    {
+                        title: "China Daily - Global China News",
+                        link: "https://www.chinadaily.com.cn/",
+                        date: "实时更新"
+                    },
+                    {
+                        title: "The Verge - Tech & Culture",
+                        link: "https://www.theverge.com",
+                        date: "Updated Daily"
+                    },
+                    {
+                        title: "MIT Technology Review",
+                        link: "https://www.technologyreview.com",
+                        date: "Weekly Update"
+                    },
+                    {
+                        title: "量子位 - AI & Tech",
+                        link: "https://www.qbitai.com",
+                        date: "每日更新"
+                    },
+                    {
+                        title: "虎嗅网 - Business & Tech",
+                        link: "https://www.huxiu.com",
+                        date: "每日更新"
+                    },
+                    {
+                        title: "科技日报 - Science & Technology",
+                        link: "https://www.stdaily.com",
+                        date: "每日更新"
+                    }
+                ];
+                
+                // 检查所有链接的可访问性
+                await checkAllLinks();
+                
+                // 隐藏加载状态，显示新闻列表和分页
+                loadingEl.classList.add('hidden');
+                listEl.classList.remove('hidden');
+                paginationEl.classList.remove('hidden');
+                statusNoteEl.classList.remove('hidden');
+                
+                // 初始化第一页
+                renderNewsPage(currentPage);
+                // 生成分页控件
+                renderPagination();
+                
+            } catch (error) {
+                console.error('Error loading news:', error);
+                // 显示错误状态
+                loadingEl.classList.add('hidden');
+                errorEl.classList.remove('hidden');
+            }
+        }
+        
+        // 检查单个链接的可访问性
+        async function checkLinkAccessibility(url) {
+            try {
+                const response = await fetch(url, {
+                    method: 'HEAD',
+                    mode: 'no-cors',
+                    timeout: 5000,
+                    cache: 'no-cache'
+                });
+                return true;
+            } catch (error) {
+                console.warn(`Link check failed for ${url}:`, error.message);
+                return false;
+            }
+        }
+        
+        // 检查所有链接的可访问性
+        async function checkAllLinks() {
+            const checkPromises = roboticsNews.map(async (item) => {
+                const isAccessible = await checkLinkAccessibility(item.link);
+                linkStatuses[item.link] = isAccessible;
+            });
+            await Promise.all(checkPromises);
+        }
+        
+        // 渲染指定页码的新闻（简约版样式）
+        function renderNewsPage(page) {
+            const listEl = document.getElementById('news-list');
+            listEl.innerHTML = '';
+            
+            const startIndex = (page - 1) * itemsPerPage;
+            const endIndex = Math.min(startIndex + itemsPerPage, roboticsNews.length);
+            const currentItems = roboticsNews.slice(startIndex, endIndex);
+            
+            // 生成新闻卡片（简约版）
+            currentItems.forEach((item, index) => {
+                const delayClass = index % 3 === 0 ? 'breathe' : index % 3 === 1 ? 'breathe-delay-1' : 'breathe-delay-2';
+                const isAccessible = linkStatuses[item.link] || false;
+                const statusClass = isAccessible ? 'link-online' : 'link-offline';
+                const statusTitle = isAccessible ? 'Link is accessible' : 'Link may be unavailable';
+                
+                const newsCard = document.createElement('div');
+                newsCard.className = `bg-cust-secondary/70 rounded-lg overflow-hidden shadow-custom card-hover h-full ${delayClass}`;
+                newsCard.innerHTML = `
+                    <div class="p-6 flex flex-col h-full">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-lg font-semibold line-clamp-2 flex items-center">
+                                ${item.title}
+                                <span class="link-status ${statusClass}" title="${statusTitle}"></span>
+                            </h3>
+                            <span class="text-xs text-cust-muted bg-cust-primary/50 px-2 py-1 rounded">${item.date}</span>
+                        </div>
+                        <p class="text-sm text-cust-muted mb-4 flex-grow">Latest tech news from trusted sources</p>
+                        <a href="${item.link}" target="_blank" class="text-cust-accent hover:text-cust-accent/80 font-medium flex items-center mt-auto">
+                            Visit Website <i class="fa-solid fa-external-link ml-2"></i>
+                        </a>
+                    </div>
+                `;
+                listEl.appendChild(newsCard);
+            });
+        }
+        
+        // 生成分页控件
+        function renderPagination() {
+            const paginationEl = document.getElementById('news-pagination');
+            paginationEl.innerHTML = '';
+            
+            const totalPages = Math.ceil(roboticsNews.length / itemsPerPage);
+            
+            // 上一页按钮
+            const prevButton = document.createElement('button');
+            prevButton.className = `pagination-btn ${currentPage === 1 ? 'opacity-50 cursor-not-allowed' : ''}`;
+            prevButton.innerHTML = '<i class="fa-solid fa-chevron-left mr-1"></i> Previous';
+            prevButton.disabled = currentPage === 1;
+            prevButton.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderNewsPage(currentPage);
+                    renderPagination();
+                }
+            });
+            paginationEl.appendChild(prevButton);
+            
+            // 页码按钮
+            for (let i = 1; i <= totalPages; i++) {
+                const pageButton = document.createElement('button');
+                pageButton.className = `pagination-btn ${i === currentPage ? 'pagination-btn-active' : ''}`;
+                pageButton.textContent = i;
+                pageButton.addEventListener('click', () => {
+                    currentPage = i;
+                    renderNewsPage(currentPage);
+                    renderPagination();
+                });
+                paginationEl.appendChild(pageButton);
+            }
+            
+            // 下一页按钮
+            const nextButton = document.createElement('button');
+            nextButton.className = `pagination-btn ${currentPage === totalPages ? 'opacity-50 cursor-not-allowed' : ''}`;
+            nextButton.innerHTML = 'Next <i class="fa-solid fa-chevron-right ml-1"></i>';
+            nextButton.disabled = currentPage === totalPages;
+            nextButton.addEventListener('click', () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderNewsPage(currentPage);
+                    renderPagination();
+                }
+            });
+            paginationEl.appendChild(nextButton);
+        }
+
+        // 6. 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
